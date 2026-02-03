@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Psychology Test</title>
+</head>
+<body>
+    <h2>Student Stress Level Test</h2>
+
+    <form action="/predict" method="post">
+
+        <p>1. How often do you feel stressed?</p>
+        <select name="q1">
+            <option value="1">Often</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Rarely</option>
+        </select>
+
+        <p>2. How is your sleep quality?</p>
+        <select name="q2">
+            <option value="1">Poor</option>
+            <option value="2">Average</option>
+            <option value="3">Good</option>
+        </select>
+
+        <p>3. Can you concentrate on studies?</p>
+        <select name="q3">
+            <option value="1">No</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Yes</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Check Result</button>
+    </form>
+
+    {% if result %}
+        <h3>Predicted Stress Level: {{ result }}</h3>
+    {% endif %}
+</body>
+</html>
